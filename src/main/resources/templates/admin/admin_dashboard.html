@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: #2c3e50;
+            color: white;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logout-btn {
+            background: red;
+            color: white;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* LAYOUT */
+        .container {
+            display: flex;
+            height: calc(100vh - 60px);
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 250px;
+            background: #34495e;
+            color: white;
+            padding: 15px;
+        }
+
+        .sidebar h3 {
+            margin-top: 20px;
+            font-size: 16px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 10px;
+            margin: 5px 0;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .sidebar a:hover {
+            background: #1abc9c;
+        }
+
+        /* CONTENT */
+        .content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .active {
+            display: block;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        table th, table td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+
+        /* SEARCH */
+        .top-actions {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        input, select {
+            padding: 6px;
+        }
+
+        .btn {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-add { background: green; color: white; }
+        .btn-edit { background: orange; color: white; }
+        .btn-delete { background: red; color: white; }
+        .btn-view { background: blue; color: white; }
+
+        /* RESPONSIVE */
+        @media(max-width: 768px) {
+            .sidebar {
+                width: 100px;
+                font-size: 12px;
+            }
+        }
+    </style>
+
+   <script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Default section
+    showSection('enquiries');
+
+});
+
+// SECTION SWITCHING
+function showSection(id) {
+    document.querySelectorAll(".section").forEach(sec => sec.classList.remove("active"));
+
+    let target = document.getElementById(id);
+    if (target) target.classList.add("active");
+
+    // Auto load sub views
+    if (id === 'products') {
+        toggleProductView('addProduct');
+    }
+
+    if (id === 'admins') {
+        toggleAdminView('addAdmin');
+    }
+}
+
+// ADMIN TOGGLE
+function toggleAdminView(view) {
+
+    let add = document.getElementById("addAdmin");
+    let manage = document.getElementById("manageAdmin");
+
+    if (add) add.style.display = "none";
+    if (manage) manage.style.display = "none";
+
+    let target = document.getElementById(view);
+    if (target) target.style.display = "block";
+}
+
+// PRODUCT TOGGLE
+function toggleProductView(view) {
+
+    let add = document.getElementById("addProduct");
+    let manage = document.getElementById("manageProduct");
+
+    if (add) add.style.display = "none";
+    if (manage) manage.style.display = "none";
+
+    let target = document.getElementById(view);
+    if (target) {
+        target.style.display = "block";
+    }
+}
+
+// SEARCH
+function searchProduct() {
+    let input = document.getElementById("productSearch").value.toLowerCase();
+    let rows = document.querySelectorAll("#productTable tbody tr");
+
+    rows.forEach(row => {
+        let text = row.innerText.toLowerCase();
+        row.style.display = text.includes(input) ? "" : "none";
+    });
+}
+
+// PASSWORD VALIDATION
+function validateForm() {
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+    let errorSpan = document.getElementById("passwordError");
+
+    if (password !== confirmPassword) {
+        errorSpan.innerText = "Passwords do not match!";
+        return false;
+    }
+
+    errorSpan.innerText = "";
+    return true;
+}
+
+function toggleServiceView(view) {
+
+    let add = document.getElementById("addService");
+    let manage = document.getElementById("manageService");
+
+    if (add) add.style.display = "none";
+    if (manage) manage.style.display = "none";
+
+    let target = document.getElementById(view);
+    if (target) target.style.display = "block";
+}
+
+window.onload = function () {
+
+    let section = "[[${activeSection}]]";
+    let productView = "[[${activeProductView}]]";
+
+    if (section === 'products') {
+        showSection('products');
+
+        if (productView) {
+            toggleProductView(productView);
+        }
+    }
+}
+
+</script>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <h2>Admin Dashboard</h2>
+
+    <div class="header-right">
+         <b th:text="${#authentication.name}">Admin</b>
+        |
+         <b th:text="${#authentication.authorities}">ROLE</b>
+
+        <form th:action="@{/admin/logout}" method="post">
+            <button class="logout-btn">Logout</button>
+        </form>
+    </div>
+</div>
+
+<!-- MAIN CONTAINER -->
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <h3>Admin</h3>
+        <a href="javascript:void(0)" onclick="showSection('admins')">Supportive Admin</a>
+
+        <h3>Store</h3>
+        <a href="javascript:void(0)" onclick="showSection('products')">Products</a>
+        <a href="javascript:void(0)" onclick="showSection('services')">Services</a>
+
+        <h3>Users</h3>
+        <a href="javascript:void(0)" onclick="showSection('users')">Users</a>
+
+        <h3>Others</h3>
+        <a href="javascript:void(0)" onclick="showSection('enquiries')">Enquiries</a>
+
+    </div>
+
+    <!-- CONTENT AREA -->
+    <div class="content">
+
+        <!-- ENQUIRIES (DEFAULT) -->
+        <div id="enquiries" class="section active">
+
+            <h2>New Enquiries</h2>
+
+            <div class="top-actions">
+                <input type="text" placeholder="Search enquiry...">
+                <select>
+                    <option>All</option>
+                    <option>Latest</option>
+                    <option>Oldest</option>
+                </select>
+            </div>
+
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Action</th>
+                </tr>
+
+                <tr>
+                    <td>Rahul</td>
+                    <td>rahul@email.com</td>
+                    <td><button class="btn btn-view">View</button></td>
+                </tr>
+            </table>
+
+        </div>
+
+        <!-- ADMINS -->
+        <div id="admins" class="section">
+            <h2>Supportive Admin</h2>
+
+            <!-- Toggle Buttons -->
+            <div class="top-actions">
+                <button class="btn btn-add" onclick="toggleAdminView('addAdmin')">Add New</button>
+                <button class="btn btn-view" onclick="toggleAdminView('manageAdmin')">Manage</button>
+            </div>
+
+            <!-- ➕ ADD ADMIN FORM -->
+            <div id="addAdmin" style="margin-top:20px; display:block;">
+
+                <h2>Admin Register</h2>
+
+                <form th:action="@{/admin/register}" 
+                    th:object="${admin}" 
+                    method="post" 
+                    onsubmit="return validateForm()">
+
+                    <!-- Global Error Message -->
+                    <div th:if="${error}" style="color:red;">
+                        <p th:text="${error}"></p>
+                    </div>
+
+                    <!-- Name -->
+                    <label>Name:</label>
+                    <input type="text" th:field="*{name}" required>
+                    <span style="color:red;"
+                        th:if="${#fields.hasErrors('name')}"
+                        th:errors="*{name}">
+                    </span>
+                    <br><br>
+
+                    <!-- Email -->
+                    <label>Email:</label>
+                    <input type="email" th:field="*{email}" required>
+                    <span style="color:red;"
+                        th:if="${#fields.hasErrors('email')}"
+                        th:errors="*{email}">
+                    </span>
+                    <br><br>
+
+                    <!-- Username -->
+                    <label>Username:</label>
+                    <input type="text" th:field="*{username}" required>
+                    <span style="color:red;"
+                        th:if="${#fields.hasErrors('username')}"
+                        th:errors="*{username}">
+                    </span>
+                    <br><br>
+
+                    <!-- Password -->
+                    <label>Password:</label>
+                    <input type="password" th:field="*{password}" id="password" required minlength="6">
+                    <br><br>
+
+                    <!-- Confirm Password -->
+                    <label>Confirm Password:</label>
+                    <input type="password" id="confirmPassword" required minlength="6">
+                    <span id="passwordError" style="color:red;"></span>
+                    <br><br>
+
+                    <!-- Role -->
+                    <label>Role:</label>
+                    <select th:field="*{role}" required>
+                        <option value="">Select Role</option>
+                        <option value="MAIN_ADMIN">Main Admin</option>
+                        <option value="SUPPORT_ADMIN">Support Admin</option>
+                    </select>
+                    <br><br>
+
+                    <!-- Image URL -->
+                    <label>Profile Image URL:</label>
+                    <input type="text" th:field="*{imageUrl}" placeholder="Enter image URL (optional)">
+                    <br><br>
+
+                    <button type="submit">Register</button>
+
+                </form>
+
+            </div>
+
+            <!-- MANAGE ADMINS -->
+            <div id="manageAdmin" style="margin-top:20px; display:none;">
+
+                <table>
+                    <tr>
+                        <th>Name</th>
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th>Action</th>
+                    </tr>
+
+                    <!-- Example (replace with backend loop) -->
+                    <tr>
+                        <td>Admin 1</td>
+                        <td>admin1</td>
+                        <td>SUPPORT_ADMIN</td>
+                        <td>
+                            <button class="btn btn-edit">Edit</button>
+                            <button class="btn btn-delete">Delete</button>
+                        </td>
+                    </tr>
+
+                </table>
+
+            </div>
+        </div>
+
+        <!-- PRODUCTS -->
+        <div id="products" class="section">
+
+            <h2>Products Management</h2>
+
+            <!-- ACTIONS -->
+            <div class="top-actions">
+                <input type="text" id="productSearch" placeholder="Search product..." onkeyup="searchProduct()">
+
+                <button type="button" class="btn btn-add" onclick="showSection('products'); toggleProductView('addProduct')">Add Product</button>
+                <button type="button" class="btn btn-view" onclick="showSection('products'); toggleProductView('manageProduct')">Manage Products</button>
+            </div>
+
+            <!-- ADD PRODUCT FORM -->
+            <div id="addProduct" style="margin-top:20px; display:block;">
+
+                <h3>Add New Product</h3>
+
+                <form th:action="@{/admin/products/save}" th:object="${product}" method="post">
+
+                    <input type="hidden" name="id" th:value="${product.id}">
+
+                    <label>Title:</label>
+                    <input type="text" th:field="*{title}" required><br><br>
+
+                    <label>Description:</label>
+                    <textarea th:field="*{description}"></textarea><br><br>
+
+                    <label>MRP:</label>
+                    <input type="number" step="0.01" th:field="*{mrp}" required><br><br>
+
+                    <label>Actual Price:</label>
+                    <input type="number" step="0.01" th:field="*{actualPrice}" required><br><br>
+
+                    <label>Coupon Code:</label>
+                    <input type="text" th:field="*{couponCode}"><br><br>
+
+                    <label>Category:</label>
+                    <input type="text" th:field="*{category}"><br><br>
+
+                    <label>Image URL:</label>
+                    <input type="text" th:field="*{imageUrl}" required><br><br>
+
+                    <button type="submit" class="btn btn-add">
+                        <span th:text="${product.id != null} ? 'Update Product' : 'Save Product'"></span>
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- MANAGE PRODUCTS -->
+            <div id="manageProduct" style="margin-top:20px; display:none;">
+
+                <h3>All Products</h3>
+
+                <table id="productTable">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>MRP</th>
+                            <th>Price</th>
+                            <th>Discount</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="p : ${products}">
+                            
+                            <td>
+                                <img th:src="${p.imageUrl}" width="50">
+                            </td>
+
+                            <td th:text="${p.title}"></td>
+
+                            <td th:text="${p.category}"></td>
+
+                            <td>₹<span th:text="${p.mrp}"></span></td>
+
+                            <td>₹<span th:text="${p.actualPrice}"></span></td>
+
+                            <!-- Uses your helper method -->
+                            <td>
+                                <span th:if="${p.onSale}">
+                                    <b th:text="${p.discountPercentage + '% OFF'}"></b>
+                                </span>
+                                <span th:if="${!p.onSale}">-</span>
+                            </td>
+
+                            <td>
+                                <a th:href="@{'/admin/products/edit/' + ${p.id}}" class="btn btn-edit">Edit</a>
+
+                                <a th:href="@{'/admin/products/delete/' + ${p.id}}"
+                                class="btn btn-delete"
+                                onclick="return confirm('Delete this product?')">Delete</a>
+                            </td>
+
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </div>
+
+        
+
+        <div id="services" class="section">
+            <h2>Services Management</h2>
+
+            <!-- ACTIONS -->
+            <div class="top-actions">
+                <button type="button" class="btn btn-add"
+                        onclick="toggleServiceView('addService')">Add Service</button>
+
+                <button type="button" class="btn btn-view"
+                        onclick="toggleServiceView('manageService')">Manage Services</button>
+            </div>
+
+            <!-- ADD SERVICE FORM -->
+            <div id="addService" style="margin-top:20px; display:block;">
+
+                <h3>Add / Update Service</h3>
+
+                <form th:action="@{/admin/services/save}" 
+                    th:object="${service}" 
+                    method="post">
+
+                    <!-- IMPORTANT (for edit) -->
+                    <input type="hidden" th:field="*{id}">
+
+                    <label>Title:</label>
+                    <input type="text" th:field="*{title}" required><br><br>
+
+                    <label>Description:</label>
+                    <textarea th:field="*{description}" required></textarea><br><br>
+
+                    <label>Image URL:</label>
+                    <input type="text" th:field="*{imageUrl}" required><br><br>
+
+                    <button type="submit" class="btn btn-add">
+                        <span th:text="${service.id != null} ? 'Update Service' : 'Save Service'"></span>
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- MANAGE SERVICES -->
+            <div id="manageService" style="margin-top:20px; display:none;">
+
+                <h3>All Services</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Title</th>
+                            <th>Description</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="s : ${services}">
+
+                            <td>
+                                <img th:src="${s.imageUrl}" width="60">
+                            </td>
+
+                            <td th:text="${s.title}"></td>
+
+                            <td th:text="${s.description}"></td>
+
+                            <td>
+                                <a th:href="@{'/admin/services/edit/' + ${s.id}}"
+                                class="btn btn-edit">Edit</a>
+
+                                <a th:href="@{'/admin/services/delete/' + ${s.id}}"
+                                class="btn btn-delete"
+                                onclick="return confirm('Delete this service?')">
+                                Delete
+                                </a>
+                            </td>
+
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- USERS -->
+        <div id="users" class="section">
+            <h2>Users</h2>
+
+            <div class="top-actions">
+                <input type="text" placeholder="Search user...">
+            </div>
+
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Action</th>
+                </tr>
+                <tr>
+                    <td>User 1</td>
+                    <td>
+                        <button class="btn btn-view">View</button>
+                        <button class="btn btn-delete">Delete</button>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+body {
+    font-family: Arial;
+    margin: 20px;
+}
+
+h1, h2 {
+    color: #333;
+}
+
+input, button {
+    padding: 8px;
+    margin: 5px 0;
+}
+
+button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+}
+
+.card {
+    border: 1px solid #ddd;
+    padding: 15px;
+    width: 200px;
+    border-radius: 8px;
+    text-align: center;
+}

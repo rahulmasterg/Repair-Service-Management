@@ -1,0 +1,45 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Service Detail')}">
+    <style>
+        .service-detail {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+        }
+        .service-detail img {
+            max-width: 100%;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        .service-detail h2 {
+            margin-bottom: 20px;
+        }
+        .service-detail ul li {
+            margin-bottom: 10px;
+            color: #063b5a;
+        }
+    </style>
+</head>
+<body>
+    <div th:replace="~{fragments/header :: content}"></div>
+
+    <div class="container my-5">
+        <div class="service-detail">
+            <img src="/images/sit_banner.jpg" alt="Service Image">
+            <h2>Software Development</h2>
+            <p>We provide high-quality software solutions for businesses and individuals. Our services include:</p>
+            <ul>
+                <li>Cross-platform mobile apps</li>
+                <li>Responsive web applications</li>
+                <li>Desktop software development</li>
+                <li>Custom software solutions</li>
+            </ul>
+            <p>Our team ensures timely delivery, support, and maintenance of all projects.</p>
+            <a href="/services" class="btn btn-secondary mt-3">Back to Services</a>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

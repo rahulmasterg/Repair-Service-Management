@@ -1,0 +1,46 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments/header :: head('Login')}"></head>
+  <body>
+    <div th:replace="~{fragments/header :: content}"></div>
+
+    <!-- Login Form Section -->
+    <div class="container my-3 py-3">
+        <div class="login-container">
+            <div class="login-card">
+            <h3 class="text-center">Login to Your Account</h3>
+            <hr>
+
+            <form>
+                <div class="mb-3">
+                <label for="email" class="form-label">Email Address</label>
+                <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" placeholder="Enter your password" required>
+                </div>
+
+
+                <button type="submit" class="btn btn-primary w-100">Login</button>
+
+                <div class="d-flex justify-content-between mb-3 mt-3">
+                <a href="/forgot-password" class="text-link">Forgot Password?</a>
+                <a href="/register" class="text-link">Register</a>
+                </div>
+
+                <div class="text-center mt-3">
+                <p>or</p>
+                <button type="button" class="btn btn-google w-100">
+                    <i class="bi bi-google me-2"></i> Login with Google
+                </button>
+                </div>
+            </form>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+  </body>
+</html>

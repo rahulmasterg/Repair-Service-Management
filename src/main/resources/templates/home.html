@@ -1,0 +1,237 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <!-- Include head fragment with page title -->
+  <head th:replace="~{fragments/header :: head('Home')}">
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+  </head>
+
+  <body>
+    <!-- Include navbar content fragment -->
+    <div th:replace="~{fragments/header :: content}"></div>
+
+    <!-- HEADER -->
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid">
+            <h5 style="color: aliceblue;">Offer: Click here to check...</h5>
+        </div>
+    </nav>
+
+    <!-- Hero section: owner work images and description -->
+    <div class="container my-4">
+      <!-- First Section: Image Left, Text Right -->
+        <div class="row align-items-center mb-5">
+            <div class="col-12 col-md-6 mb-3 mb-md-0">
+                <img src="/images/SIT_Banner.jpg" class="img-fluid rounded hover-effect" alt="Work Image 1">
+            </div>
+            <!-- Right Text with bullet points -->
+            <div class="col-12 col-md-6">
+                <h2 class="mb-3 text-primary">Trusted Repair & Installation Services</h2>
+                <ul class="list-unstyled">
+                <li class="mb-2">
+                    <i class="bi bi-check-circle-fill text-success me-2"></i> 
+                    <strong>Laptop & Computer Repair</strong> – Quick and affordable troubleshooting services.
+                </li>
+                <li class="mb-2">
+                    <i class="bi bi-check-circle-fill text-success me-2"></i> 
+                    <strong>CCTV Installation</strong> – Secure and professional setup for homes & businesses.
+                </li>
+                <li class="mb-2">
+                    <i class="bi bi-check-circle-fill text-success me-2"></i> 
+                    <strong>Networking</strong> – Reliable design, configuration & maintenance.
+                </li>
+                <li class="mb-2">
+                    <i class="bi bi-check-circle-fill text-success me-2"></i> 
+                    <strong>Printer Servicing</strong> – Smooth performance with regular maintenance.
+                </li>
+                <li class="mb-2">
+                    <i class="bi bi-check-circle-fill text-success me-2"></i> 
+                    <strong>Custom Software Solutions</strong> – Tailored apps for web, desktop & mobile.
+                </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Second Section: Text Left, Image Right -->
+        <div class="row align-items-center mb-5">
+            <div class="col-12 col-md-6 order-2 order-md-1">
+            <!-- Right Text with bullet points -->
+                <h2 class="mb-3 text-primary">Cross-Platform Software Development</h2>
+                <ul class="list-unstyled">
+                <li class="mb-2">
+                    <i class="bi bi-check-circle-fill text-success me-2"></i> 
+                    <strong>Web Applications</strong> – Scalable, secure, and user-friendly web solutions.
+                </li>
+                <li class="mb-2">
+                    <i class="bi bi-check-circle-fill text-success me-2"></i> 
+                    <strong>Mobile Apps</strong> – Android & iOS apps with a single codebase.
+                </li>
+                <li class="mb-2">
+                    <i class="bi bi-check-circle-fill text-success me-2"></i> 
+                    <strong>Desktop Applications</strong> – Robust apps for Windows, Linux & macOS.
+                </li>
+                <li class="mb-2">
+                    <i class="bi bi-check-circle-fill text-success me-2"></i> 
+                    <strong>API Development</strong> – Seamless integrations for third-party systems.
+                </li>
+                <li class="mb-2">
+                    <i class="bi bi-check-circle-fill text-success me-2"></i> 
+                    <strong>Maintenance & Support</strong> – Continuous updates and technical support.
+                </li>
+                </ul>
+            </div>
+            <div class="col-12 col-md-6 order-1 order-md-2 mb-3 mb-md-0">
+            <img src="/images/SIT_home_page_2nd_image.jpeg"
+            class="img-fluid rounded hover-effect" alt="Work Image 2">
+            </div>
+        </div>
+
+
+        <!-- Feedback & Reviews -->
+        <div class="feedback container mt-5 p-4 rounded" style="background-color: rgb(228, 249, 254);">
+        <h3 class="feedbacktext mb-4 text-center">Customer Reviews</h3>
+        <div class="row">
+
+            <!-- Left Side: Average Rating & Top Feedbacks -->
+            <div class="col-lg-6 mb-4">
+
+                <div class="">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3597.5480641199592!2d85.10465747624018!3d25.61992967744129!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ed5829d2bcb657%3A0xe26a4a2adc10c482!2sShyam%20It%20Solutions!5e0!3m2!1sen!2sin!4v1759674172954!5m2!1sen!2sin" 
+                    width="100%" height="430" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            <!-- <div class="card p-3 h-100">
+                <h4 class="ar text-center">Average Rating</h4>
+                <hr>
+                <div class="d-flex align-items-center mb-3">
+                <div class="me-2">
+                    <span th:text="${averageRating}">4.5</span>4.9 out of 5
+                </div>
+                <div>
+                     Display stars based on averageRating 
+                    <span th:each="i : ${#numbers.sequence(1,5)}">
+                     <i class="bi bi-star-fill"
+                        th:classappend="${i <= T(java.lang.Math).round(averageRating) ? 'text-warning' : 'text-secondary'}"></i> 
+                    </span>
+                </div>
+                </div>
+                <p th:text="'Total Reviews: 12,74' + ${feedbacks.size()}">Total Reviews: 120</p>
+
+                <h5 class="tf text-center">Top Feedbacks</h5>
+                <div class="list-group">
+                <div class="list-group-item"
+                    th:each="f : ${feedbacks.subList(0, T(java.lang.Math).min(3, feedbacks.size()))}">
+                    <strong th:text="${f.name}">John Doe</strong>
+                    <div class="mb-1">
+                    <span th:each="i : ${#numbers.sequence(1,5)}">
+                        <i class="bi bi-star-fill"
+                        th:classappend="${i <= f.rating ? 'text-warning' : 'text-secondary'}"></i> 
+                    </span>
+                    <span class="ms-2" th:text="${f.rating} + '/5'">5/5</span>
+                    </div>
+                    <p th:text="${f.comment}">Great service!</p>
+                </div>
+                </div>
+            </div> -->
+            </div>
+
+            <!-- Right Side: Submit Feedback -->
+            <div class="col-lg-6 mb-4">
+            <div class="card p-3 h-100">
+                <h4 class="lyf text-center">Leave Your Feedback</h4>
+                <hr>
+                <form action="" method="get">
+                <div class="mb-3">
+                    <label for="name" class="form-label">Your Name</label>
+                    <input type="text" id="name" name="name" class="form-control" required>
+                </div>
+
+                <div class="mb-3 rating">
+                    <label class="form-label">Your Rating</label>
+                    <div class="d-flex">
+                    <!-- Clickable stars for rating -->
+                    <span class="star fs-3 me-1" data-value="1">&#9733;</span>
+                    <span class="star fs-3 me-1" data-value="2">&#9733;</span>
+                    <span class="star fs-3 me-1" data-value="3">&#9733;</span>
+                    <span class="star fs-3 me-1" data-value="4">&#9733;</span>
+                    <span class="star fs-3 me-1" data-value="5">&#9733;</span>
+                    <input type="hidden" name="rating" id="rating" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="comment" class="form-label">Comment</label>
+                    <textarea id="comment" name="comment" class="form-control" rows="3"
+                            placeholder="Write your feedback"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Submit Feedback</button>
+                </form>
+            </div>
+            </div>
+
+        </div>
+        </div>
+
+        <!-- Star rating JS -->
+        <script>
+        const stars = document.querySelectorAll('.rating .star');
+        const ratingInput = document.getElementById('rating');
+        let selectedRating = 0;
+
+        stars.forEach(star => {
+            const value = parseInt(star.dataset.value);
+
+            star.addEventListener('mouseover', () => {
+            stars.forEach(s => s.style.color = 'gray');
+            for (let i = 0; i < value; i++) stars[i].style.color = 'gold';
+            });
+
+            star.addEventListener('click', () => {
+            selectedRating = value;
+            ratingInput.value = selectedRating;
+            stars.forEach(s => {
+                const sValue = parseInt(s.dataset.value);
+                s.style.color = sValue <= selectedRating ? 'gold' : 'gray';
+            });
+            });
+
+            star.addEventListener('mouseout', () => {
+            stars.forEach(s => s.style.color = 'gray');
+            for (let i = 0; i < selectedRating; i++) stars[i].style.color = 'gold';
+            });
+        });
+        </script>
+
+                
+
+       
+      <!-- Contact & Quick Enquiry -->
+       <div class="contacthome container mt-5 p-4 rounded" style="background-color: rgb(228, 249, 254);">
+        <div class="row align-items-center mb-3">
+            <h3 class="contacthometext text-center">Contact/Quick Enquiry</h3>
+        </div>
+        <form action="/enquiry" method="post" enctype="multipart/form-data">
+            <div class="mb-2">
+            <input type="text" name="name" class="form-control" placeholder="Your name" required>
+            </div>
+            <div class="mb-2">
+            <input type="phone" name="phone" class="form-control" placeholder="Phone Number" required>
+            </div>
+            <div class="mb-2">
+            <input type="email" name="email" class="form-control" placeholder="Email" required>
+            </div>
+            <div class="mb-2">
+            <textarea name="message" class="form-control" rows="4" placeholder="Write your message"></textarea>
+            </div>
+            <div class="mb-2 mt-2">
+            <input type="file" name="file" accept="image/*,.pdf">
+            </div>
+            <button class="btn btn-primary">Send Enquiry</button>
+        </form>
+      </div>
+    </div>
+    </div>
+
+    <!-- Include footer fragment -->
+    <div th:replace="~{fragments/footer :: footer}"></div>
+  </body>
+</html>

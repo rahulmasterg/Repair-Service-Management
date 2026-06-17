@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Admin Register')}">
+    <title>Admin Register</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: content}"></div>
+
+<h2>Admin Register</h2>
+
+<form th:action="@{/admin/register}" 
+      th:object="${admin}" 
+      method="post" 
+      onsubmit="return validateForm()">
+
+    <!-- Global Error Message -->
+    <div th:if="${error}" style="color:red;">
+        <p th:text="${error}"></p>
+    </div>
+
+    <!-- Name -->
+    <label>Name:</label>
+    <input type="text" th:field="*{name}" required>
+    <span style="color:red;"
+          th:if="${#fields.hasErrors('name')}"
+          th:errors="*{name}">
+    </span>
+    <br><br>
+
+    <!-- Email -->
+    <label>Email:</label>
+    <input type="email" th:field="*{email}" required>
+    <span style="color:red;"
+          th:if="${#fields.hasErrors('email')}"
+          th:errors="*{email}">
+    </span>
+    <br><br>
+
+    <!-- Username -->
+    <label>Username:</label>
+    <input type="text" th:field="*{username}" required>
+    <span style="color:red;"
+          th:if="${#fields.hasErrors('username')}"
+          th:errors="*{username}">
+    </span>
+    <br><br>
+
+    <!-- Password -->
+    <label>Password:</label>
+    <input type="password" th:field="*{password}" id="password" required minlength="6">
+    <br><br>
+
+    <!-- Confirm Password -->
+    <label>Confirm Password:</label>
+    <input type="password" id="confirmPassword" required minlength="6">
+    <span id="passwordError" style="color:red;"></span>
+    <br><br>
+
+    <!-- Role -->
+    <label>Role:</label>
+    <select th:field="*{role}" required>
+        <option value="">Select Role</option>
+        <option value="MAIN_ADMIN">Main Admin</option>
+        <option value="SUPPORT_ADMIN">Support Admin</option>
+    </select>
+    <br><br>
+
+    <!-- Image URL -->
+    <label>Profile Image URL:</label>
+    <input type="text" th:field="*{imageUrl}" placeholder="Enter image URL (optional)">
+    <br><br>
+
+    <button type="submit">Register</button>
+
+</form>
+
+<p>
+    Already have an account?
+    <a th:href="@{/admin/login}">Login</a>
+</p>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<!-- JavaScript Validation -->
+<script>
+    function validateForm() {
+        let password = document.getElementById("password").value;
+        let confirmPassword = document.getElementById("confirmPassword").value;
+        let errorSpan = document.getElementById("passwordError");
+
+        if (password !== confirmPassword) {
+            errorSpan.innerText = "Passwords do not match!";
+            return false;
+        }
+
+        errorSpan.innerText = "";
+        return true;
+    }
+</script>
+
+</body>
+</html>

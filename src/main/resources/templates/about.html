@@ -1,0 +1,177 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/header :: head('About Us')}">
+  <link rel="stylesheet" th:href="@{/css/about.css}">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div th:replace="~{fragments/header :: content}"></div>
+
+<!-- HERO -->
+<section class="about-hero text-center text-white">
+    <div class="container">
+        <h1 class="fw-bold">About Us</h1>
+        <p>Your Trusted IT Service Partner</p>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="container py-5">
+    <div class="row align-items-center g-4">
+
+        <div class="col-lg-6">
+            <img src="/images/sit_home_page_img1.jpeg"
+                 class="img-fluid rounded shadow">
+        </div>
+
+        <div class="col-lg-6">
+            <h2 class="fw-bold mb-3">Shyam IT Solutions</h2>
+            <p class="text-muted">
+                We provide reliable, affordable and high-quality IT services
+                for individuals and businesses.
+            </p>
+
+            <ul class="list-unstyled mt-3">
+                <li>✔ Software Development</li>
+                <li>✔ Computer & Laptop Repair</li>
+                <li>✔ CCTV Installation</li>
+                <li>✔ Networking Solutions</li>
+                <li>✔ IT Consultancy</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<!-- MISSION / VISION -->
+<section class="bg-light py-5">
+    <div class="container">
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm text-center p-3">
+                    <h4>Our Mission</h4>
+                    <p class="text-muted">
+                        Deliver high-quality IT services that help businesses
+                        grow and operate efficiently.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm text-center p-3">
+                    <h4>Our Vision</h4>
+                    <p class="text-muted">
+                        Become the most trusted IT service provider through
+                        innovation and customer satisfaction.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="container py-5">
+    <h3 class="text-center mb-4">What We Do</h3>
+
+    <div class="row g-4 text-center">
+
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="service-box">
+                <i class="bi bi-laptop"></i>
+                <p>Software</p>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="service-box">
+                <i class="bi bi-display"></i>
+                <p>Repair</p>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="service-box">
+                <i class="bi bi-camera-video"></i>
+                <p>CCTV</p>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="service-box">
+                <i class="bi bi-printer"></i>
+                <p>Printer</p>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="service-box">
+                <i class="bi bi-wifi"></i>
+                <p>Network</p>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="service-box">
+                <i class="bi bi-hdd"></i>
+                <p>Hardware</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- TEAM -->
+<section class="bg-light py-5">
+    <div class="container text-center">
+        <h3 class="mb-4">Our Team</h3>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="team-card">
+                    <img src="/images/team1.jpg">
+                    <h6>Rahul Kumar</h6>
+                    <p>Founder</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="team-card">
+                    <img src="/images/team1.jpg">
+                    <h6>Priyanshu Sharma</h6>
+                    <p>Engineer</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="team-card">
+                    <img src="/images/team1.jpg">
+                    <h6>Amit Singh</h6>
+                    <p>Manager</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta text-center text-white">
+    <div class="container">
+        <h4>Need IT Support?</h4>
+        <p>Contact us today for reliable service</p>
+        <a href="/contact" class="btn btn-light">Contact Us</a>
+    </div>
+</section>
+
+<!-- Footer -->
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

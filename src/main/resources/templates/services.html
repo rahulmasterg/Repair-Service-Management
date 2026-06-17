@@ -1,0 +1,101 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/header :: head('Services')}">
+    <link rel="stylesheet" th:href="@{css/services.css}">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div th:replace="~{fragments/header :: content}"></div>
+
+<!-- HERO -->
+<section class="services-hero text-center text-white">
+    <div class="container">
+        <h1 class="fw-bold">Our Services</h1>
+        <p>Professional IT Solutions for Your Business & Home</p>
+    </div>
+</section>
+
+<!-- ===============================
+     SERVICES FROM DATABASE
+     =============================== -->
+<section class="container py-5">
+    <div class="row g-4">
+
+        <!-- SHOW IF EMPTY -->
+        <div class="col-12 text-center" th:if="${#lists.isEmpty(services)}">
+            <h4 class="text-muted">No services available</h4>
+        </div>
+
+        <!-- LOOP SERVICES -->
+        <div class="col-md-6 col-lg-4"
+             th:each="s : ${services}">
+
+            <div class="service-card h-100 shadow-sm">
+
+                <!-- IMAGE -->
+                <img th:src="${s.imageUrl}" alt="Service Image" class="img-fluid">
+
+                <!-- TITLE -->
+                <h5 class="mt-3 fw-bold"
+                    th:text="${s.title}">Service Title</h5>
+
+                <!-- DESCRIPTION -->
+                <p class="text-muted"
+                   th:text="${s.description}">
+                </p>
+
+                <!-- BUTTON -->
+                <a href="/contact" class="btn btn-primary btn-sm mt-auto">
+                    Get Service
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="bg-light py-5">
+    <div class="container text-center">
+        <h2 class="mb-4">Why Choose Us</h2>
+
+        <div class="row g-4">
+            <div class="col-md-3">
+                <h4>120+</h4>
+                <p>Projects Done</p>
+            </div>
+            <div class="col-md-3">
+                <h4>100+</h4>
+                <p>Happy Clients</p>
+            </div>
+            <div class="col-md-3">
+                <h4>24/7</h4>
+                <p>Support</p>
+            </div>
+            <div class="col-md-3">
+                <h4>5★</h4>
+                <p>Ratings</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta text-center text-white">
+    <div class="container">
+        <h3>Need IT Support?</h3>
+        <p>Contact us today and get professional help</p>
+        <a href="/contact" class="btn btn-light">Contact Now</a>
+    </div>
+</section>
+
+<!-- Footer -->
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

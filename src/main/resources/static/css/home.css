@@ -1,0 +1,94 @@
+.ourservicestext{
+    color: #063b5a;
+    font-weight: 700;
+}
+
+
+.ourservicescard {
+    background: linear-gradient(to bottom, #29ccb1, #063b5a);
+    border: none; /* removes border/outline */
+    color: white;
+    box-shadow: 4px 4px 6px rgb(0, 85, 71); /* bottom-right shadow only */
+    border-radius: 8px; /* optional for smooth corners */
+    padding: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Optional hover effect */
+.ourservicescard:hover {
+    transform: translateY(-5px);
+    box-shadow: 6px 6px 10px rgba(0, 85, 71, 0.4);
+}
+
+.feedback{
+    background-color: #428f7c28;
+}
+
+.feedbacktext{
+     color: #063b5a;
+    font-weight: 700;
+}
+
+.contacthome{
+    background-color: #428f7c28;
+}
+
+.contacthometext{
+    color: #063b5a;
+    font-weight: 700;
+}
+
+.ar .lyf .tf{
+    color: #063b5a;
+    font-weight: 700;
+}
+
+.hover-effect {
+    width: 100%;
+    height: auto; /* maintain aspect ratio */
+    max-height: 90%; /* 10% less than container */
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Hover effect: zoom and stronger shadow */
+.hover-effect:hover {
+    transform: scale(1.05); /* slightly zoom */
+    box-shadow: 6px 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+.services{
+    background-color: #86d5d85d;
+}
+
+/* .services_right{
+    color: rgb(2, 74, 87);
+    background-color: white;
+
+} */
+
+/* Main image hover effect */
+.service-main-img {
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    cursor: pointer;
+}
+
+.service-main-img:hover {
+    transform: scale(1.05) rotate(1deg);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+/* Service item hover effect */
+.service-item {
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    padding: 10px;
+    border-radius: 8px;
+    background-color: rgb(253, 222, 121); /* light blue highlight */
+}
+
+.service-item:hover {
+    transform: translateX(10px);
+    background-color: rgb(121, 233, 253); /* light blue highlight */
+}

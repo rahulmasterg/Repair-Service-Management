@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Admin Login')}">
+    <title>Admin Login</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: content}"></div>
+
+<h2>Admin Login</h2>
+
+<form th:action="@{/admin/login}" method="post">
+    <label>Username:</label>
+    <input type="text" name="username" required><br><br>
+
+    <label>Password:</label>
+    <input type="password" name="password" required><br><br>
+    
+    <button type="submit">Login</button>
+
+    <p th:if="${error}" th:text="${error}" style="color:red;"></p>
+</form>
+
+<p>
+    Don't have an account?
+    <a th:href="@{/admin/register}">Register</a>
+</p>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>
